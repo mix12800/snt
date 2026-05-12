@@ -1,26 +1,75 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png" />
-  <HelloWorld msg="Welcome to Your Vue.js App" />
+  <HeaderComponent :changePage="changePage" :page="page" />
+
+  <!-- КАРТИНКА -->
+  <div class="hero-image">
+    <div class="hero-text">
+      <h2>Ваш комфортный уголок</h2>
+      <p>Эгергосад 1 — забота и развитие</p>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <!-- ГЛАВНАЯ -->
+      <IndexPage v-if="page == 'index'" />
+
+      <!-- НОВОСТИ -->
+      <NewsPage v-if="page == 'news'" />
+
+      <!-- ДОКУМЕНТЫ -->
+      <DocsPage v-if="page == 'docs'" />
+
+      <!-- ПРОТОКОЛЫ -->
+      <ProtocolsPage v-if="page == 'protocols'" />
+
+      <!-- ОПЛАТА -->
+      <PaymentPage v-if="page == 'payment'" />
+
+      <!-- ПОЖАРНАЯ БЕЗОПАСНОСТЬ -->
+      <SafetyPage v-if="page == 'safety'" />
+    </div>
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <FooterComponent />
 </template>
 
 <script>
-import HelloWorld from "./components/HelloWorld.vue";
+import FooterComponent from "./components/FooterComponent.vue";
+import HeaderComponent from "./components/HeaderComponent.vue";
+import DocsPage from "./page/DocsPage.vue";
+import IndexPage from "./page/IndexPage.vue";
+import NewsPage from "./page/NewsPage.vue";
+import ProtocolsPage from "./page/ProtocolsPage.vue";
+import SafetyPage from "./page/SafetyPage.vue";
+import PaymentPage from "./page/PaymentPage.vue";
 
 export default {
   name: "App",
+
+  data() {
+    return {
+      page: localStorage.getItem("page") || "index",
+    };
+  },
+
+  methods: {
+    changePage(page) {
+      this.page = page;
+      localStorage.setItem("page", page);
+    },
+  },
+
   components: {
-    HelloWorld,
+    HeaderComponent,
+    NewsPage,
+    IndexPage,
+    DocsPage,
+    ProtocolsPage,
+    SafetyPage,
+    FooterComponent,
+    PaymentPage,
   },
 };
 </script>
-
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
-}
-</style>
